@@ -1,0 +1,18 @@
+# Creo / PTC scratch and log files
+std.out
+std.err
+trail.txt*
+*.log
+*.crc
+*.inf.*
+*.ldb.*
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*~
+
+# Temporary office lock files
+~$*

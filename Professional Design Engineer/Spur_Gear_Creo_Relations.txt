@@ -1,0 +1,68 @@
+/* ============================================================
+   SPUR GEAR - CREO PARAMETRIC RELATIONS
+   Driven by Mathcad worksheet: Spur_Gear_Design_Generator.mcdx
+   ============================================================
+
+   HOW THE LINK WORKS
+   1. In Creo: File > Prepare > Mathcad Analysis (or Analysis > Mathcad),
+      point it at Spur_Gear_Design_Generator.mcdx.
+   2. Creo reads the worksheet OUTPUT aliases (left side below) and
+      maps each one to a Creo parameter (right side).
+   3. Change a value in Mathcad (module, teeth, torque), the worksheet
+      recomputes, Creo regenerates the model.
+
+   MATHCAD OUTPUT ALIAS      ->  CREO PARAMETER
+   module                    ->  MODULE        (mm)
+   teeth_pinion              ->  Z1
+   teeth_gear                ->  Z2
+   d_pitch_pinion            ->  D1            (mm)
+   d_pitch_gear              ->  D2            (mm)
+   centre_distance           ->  CENTRE_DIST   (mm)
+   face_width                ->  FACE_WIDTH    (mm)
+   addendum                  ->  HA            (mm)
+   dedendum                  ->  HF            (mm)
+   da_pinion / da_gear       ->  DA1 / DA2     (mm)  tip dia
+   df_pinion / df_gear       ->  DF1 / DF2     (mm)  root dia
+   db_pinion / db_gear       ->  DB1 / DB2     (mm)  base dia
+*/
+
+/* ---- 1. PARAMETERS (created/updated by the Mathcad link) ---- */
+/* declare these as Creo parameters first, type Real Number      */
+MODULE      = 4
+Z1          = 18
+Z2          = 54
+PRESS_ANG   = 20          /* pressure angle, deg */
+
+/* ---- 2. DERIVED GEOMETRY (Creo computes from the link inputs) ---- */
+D1   = MODULE * Z1                 /* pitch dia pinion  */
+D2   = MODULE * Z2                 /* pitch dia gear    */
+DB1  = D1 * cos(PRESS_ANG)         /* base circle dia   */
+DB2  = D2 * cos(PRESS_ANG)
+DA1  = D1 + 2 * MODULE             /* tip / outside dia */
+DA2  = D2 + 2 * MODULE
+DF1  = D1 - 2.5 * MODULE           /* root dia          */
+DF2  = D2 - 2.5 * MODULE
+CENTRE_DIST = (D1 + D2) / 2
+FACE_WIDTH  = 10 * MODULE          /* psi = 10          */
+
+/* ============================================================
+   3. INVOLUTE TOOTH FLANK  (equation-driven datum curve)
+   Create:  Model > Datum > Curve > From Equation
+   Coordinate system: Cartesian,  parameter t goes 0 -> 1
+   Replace RB with the base radius of the gear you are cutting:
+       pinion:  RB = DB1 / 2
+       gear:    RB = DB2 / 2
+   ============================================================ */
+
+/* --- paste into the equation-curve editor (pinion shown) --- */
+RB    = DB1 / 2
+THETA = t * 60                         /* roll angle sweep, deg */
+S     = (PI * RB * THETA) / 180        /* arc length along base */
+x     = RB * cos(THETA) + S * sin(THETA)
+y     = RB * sin(THETA) - S * cos(THETA)
+z     = 0
+
+/* Then: mirror the flank about a datum plane to form one tooth,
+   pattern it Z1 (or Z2) times about the axis,
+   extrude/revolve the blank to FACE_WIDTH,
+   cut the tooth spaces.  All driven by the parameters above. */

@@ -1,0 +1,61 @@
+/* =====================================================================
+   RELAY VALVE - TOP DOME COVER  :  DRIVING RELATIONS  (REVOLVE_1)
+   ---------------------------------------------------------------------
+   HOW TO USE
+   1. Tools > Parameters : create the parameters in section 1 (Real Number).
+   2. In the revolve sketch, rename each driving dimension to the names
+      used below  (double-click dimension > Properties > Name),
+      OR replace the left-hand names here with your own d# symbols
+      (View > toggle "Dimension Symbols" to see d0, d1, sd0 ...).
+   3. Tools > Relations : paste sections 2-4.  Regenerate (Ctrl+G).
+   Edit ONLY section 1.  Everything else recomputes automatically.
+   Geometry style: torispherical  (straight neck + crown arc, const wall)
+   ===================================================================== */
+
+
+/* ---------- 1. DESIGN INPUTS  (the only numbers you edit) ---------- */
+
+/* -- internal envelope the valve mechanism must clear -- */
+MECH_DIA   = 452       /* max diameter of internal mechanism (mm)        */
+STACK_HT   = 245       /* internal stack: spring free len + stroke + cap */
+RADIAL_CLR = 8         /* radial gap: mechanism -> inner wall            */
+TOP_CLR    = 10        /* axial gap: mechanism top -> inner apex         */
+
+/* -- shell + neck + crown shape -- */
+WALL       = 23        /* shell wall thickness (constant)                */
+NECK_HT    = 77.79     /* straight skirt / sealing-land height           */
+CROWN_K    = 1.00      /* crown-radius factor: R_crown = CROWN_K * R_in  */
+                       /*   1.0 = hemispherical crown; >1 = flatter dome */
+
+
+/* ---------- 2. DERIVED CLEARANCE  (do not edit) ---------- */
+
+CLR_DIA = MECH_DIA + 2 * RADIAL_CLR    /* required inner diameter        */
+CLR_R   = CLR_DIA / 2                   /* required inner radius          */
+CLR_HT  = STACK_HT + TOP_CLR           /* required inner clear height     */
+CROWN_R = CROWN_K * CLR_R              /* crown meridian radius (inner)   */
+
+
+/* ---------- 3. INNER CONTOUR  (defines the cavity) ---------- */
+
+neck_r_in   = CLR_R                     /* inner neck/skirt radius        */
+neck_h      = NECK_HT                   /* straight neck height           */
+crown_r_in  = CROWN_R                   /* inner crown arc radius         */
+dome_ht_in  = CLR_HT                    /* inner apex height above base   */
+
+
+/* ---------- 4. OUTER CONTOUR  = inner offset by WALL ---------- */
+
+neck_r_out  = CLR_R   + WALL            /* outer neck radius              */
+crown_r_out = CROWN_R + WALL            /* outer crown arc radius         */
+dome_ht_out = CLR_HT  + WALL            /* OVERALL HEIGHT  (~277.82)      */
+base_r_out  = CLR_R   + WALL            /* OUTER BASE RADIUS (~257.41)    */
+wall_t      = WALL                      /* set EVERY wall dim = wall_t    */
+
+
+/* ---------- 5. OPTIONAL : feed STACK_HT / MECH_DIA from the
+   valve calculation worksheet so the dome tracks the internals.
+   Replace the right-hand numbers with your computed values:
+      MECH_DIA = PISTON_DIA + 2*BOSS_WALL + 2*SEAL_CLR
+      STACK_HT = SPR_FREE_L + PISTON_STROKE + POPPET_H + GLANDS
+   --------------------------------------------------------------- */

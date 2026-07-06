@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CreoParamSet>
+    <Parameter Name="P_S">
+        <QuantityType>Pressure</QuantityType>
+        <Unit>bar</Unit>
+        <Value>8.5</Value>
+        <Description>supply pressure </Description>
+    </Parameter>
+    <Parameter Name="P_D">
+        <QuantityType>Pressure</QuantityType>
+        <Unit>bar</Unit>
+        <Value>8.0</Value>
+        <Description>delivery pressure</Description>
+    </Parameter>
+    <Parameter Name="SEAT_DIA">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>18.0</Value>
+        <Description>inlet seat bore</Description>
+    </Parameter>
+    <Parameter Name="STEM_DIA">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>14.0</Value>
+        <Description>poppet balance stem </Description>
+    </Parameter>
+    <Parameter Name="VALVE_LIFT">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>1.2</Value>
+        <Description>poppet full lift</Description>
+    </Parameter>
+    <Parameter Name="PISTON_DIA">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>50.0</Value>
+        <Description>relay piston diameter </Description>
+    </Parameter>
+    <Parameter Name="PISTON_STROKE">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>2.2</Value>
+        <Description>piston travel</Description>
+    </Parameter>
+    <Parameter Name="LAP_GAP">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>1.0</Value>
+    </Parameter>
+    <Parameter Name="SPR_WIRE_D">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>1.6</Value>
+    </Parameter>
+    <Parameter Name="SPR_COIL_D">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>12.0</Value>
+    </Parameter>
+    <Parameter Name="SPR_COILS">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>6.0</Value>
+    </Parameter>
+    <Parameter Name="SPR_FREE_L">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>18.7</Value>
+    </Parameter>
+    <Parameter Name="WALL">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>4.0</Value>
+    </Parameter>
+    <Parameter Name="BOSS_WALL">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>6.0</Value>
+    </Parameter>
+    <Parameter Name="PORT_DIA">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>12.0</Value>
+    </Parameter>
+    <Parameter Name="CTRL_PORT_DIA">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>8.0</Value>
+    </Parameter>
+    <Parameter Name="SEAL_CLR">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>1.0</Value>
+    </Parameter>
+    <Parameter Name="RAD_CLR">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>2.0</Value>
+    </Parameter>
+    <Parameter Name="AX_CLR">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>3.0</Value>
+    </Parameter>
+    <Parameter Name="POPPET_H">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>12.0</Value>
+    </Parameter>
+    <Parameter Name="GLANDS">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>8.0</Value>
+    </Parameter>
+    <Parameter Name="FLANGE_W">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>110.0</Value>
+    </Parameter>
+    <Parameter Name="FLANGE_T">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>14.0</Value>
+    </Parameter>
+    <Parameter Name="BOLT_N">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>4.0</Value>
+    </Parameter>
+    <Parameter Name="BOLT_DIA">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>8.0</Value>
+    </Parameter>
+    <Parameter Name="CROWN_K">
+        <QuantityType>Length</QuantityType>
+        <Unit>mm</Unit>
+        <Value>1.0</Value>
+    </Parameter>
+    <Parameter Name="PTC_MASTER_MATERIAL">
+        <DataType>String</DataType>
+        <Value>PTC_SYSTEM_MTRL_PROPS</Value>
+    </Parameter>
+    <Parameter Name="PTC_REPORTED_MATERIAL">
+        <ValueKind>List</ValueKind>
+        <DataType>String</DataType>
+        <Access>Locked</Access>
+        <Column Name="LIST">
+            <DataType>String</DataType>
+        </Column>
+        <Table>
+            <TableRow>
+                <Value Column="LIST"></Value>
+            </TableRow>
+        </Table>
+    </Parameter>
+</CreoParamSet>

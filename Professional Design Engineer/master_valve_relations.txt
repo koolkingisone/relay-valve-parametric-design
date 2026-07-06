@@ -1,0 +1,107 @@
+/* =====================================================================
+   RELAY VALVE - MASTER PARAMETRIC SCHEME  (skeleton-driven assembly)
+   ---------------------------------------------------------------------
+   STRUCTURE
+     - Put SECTION 1-3 in the SKELETON model (or the top assembly).
+     - Each component COPY-GEOMETRY from the skeleton, then carries the
+       per-part relations in SECTION 4 (referencing the globals).
+     - SECTION 5 = interface relations placed at ASSEMBLY level.
+   Edit ONLY Section 1.  Feed Section 1 values from the Mathcad sheet.
+   ===================================================================== */
+
+
+/* ====================== 1. GLOBAL DESIGN DRIVERS ===================== */
+/*    (from the calculation worksheet - the single source of truth)     */
+p_s         = 8.5      /* supply pressure              bar */
+p_d         = 8.0      /* delivery pressure            bar */
+SEAT_DIA    = 18       /* inlet seat bore              mm  */
+STEM_DIA    = 14       /* poppet balance stem          mm  */
+VALVE_LIFT  = 1.2      /* poppet full lift             mm  */
+PISTON_DIA  = 50       /* relay piston diameter        mm  */
+PISTON_STROKE = 2.2    /* piston travel                mm  */
+LAP_GAP     = 1.0      /* exhaust lap gap              mm  */
+SPR_WIRE_D  = 1.6      /* spring wire dia              mm  */
+SPR_COIL_D  = 12       /* spring mean coil dia         mm  */
+SPR_COILS   = 6        /* spring active coils              */
+SPR_FREE_L  = 18.7     /* spring free length           mm  */
+WALL        = 4        /* body / shell wall thickness  mm  */
+BOSS_WALL   = 6        /* boss wall around bore        mm  */
+PORT_DIA    = 12       /* supply / delivery port bore  mm  */
+CTRL_PORT_DIA = 8      /* control port bore            mm  */
+SEAL_CLR    = 1.0      /* piston-to-bore seal clearance mm */
+RAD_CLR     = 2.0      /* radial running clearance     mm  */
+AX_CLR      = 3.0      /* axial clearance at travel ends mm */
+POPPET_H    = 12       /* poppet head height           mm  */
+GLANDS      = 8        /* seat/gland stack allowance   mm  */
+FLANGE_W    = 110      /* mounting flange half-width   mm  */
+FLANGE_T    = 14       /* flange thickness             mm  */
+BOLT_N      = 4        /* cover / flange bolt count        */
+BOLT_DIA    = 8        /* bolt size (M8)               mm  */
+CROWN_K     = 1.0      /* dome crown factor                */
+
+
+/* ================== 2. DERIVED INTERFACE PARAMETERS ================= */
+BORE_DIA   = PISTON_DIA + 2 * SEAL_CLR            /* main piston bore  */
+MECH_DIA   = BORE_DIA + 2 * BOSS_WALL             /* internal envelope */
+CHAMBER_HT = PISTON_STROKE + 2 * AX_CLR           /* piston chamber    */
+STACK_HT   = SPR_FREE_L + PISTON_STROKE + POPPET_H + GLANDS  /* internal stack */
+DOME_HT    = STACK_HT + WALL                      /* dome overall ht   */
+OAL        = FLANGE_T + CHAMBER_HT + DOME_HT       /* overall length   */
+BOLT_PCD   = 2 * (FLANGE_W - 2 * BOLT_DIA)        /* bolt pitch circle */
+
+
+/* ===================== 3. SKELETON REFERENCE ======================== */
+/* publish: valve axis (A_1), base plane (z=0), mid plane, and the      */
+/* reference diameters BORE_DIA, SEAT_DIA, MECH_DIA for copy-geometry.   */
+
+
+/* ====================== 4. PER-PART RELATIONS ======================= */
+
+/* ---- HOUSING / BODY ---- */
+hsg_bore     = BORE_DIA
+hsg_wall     = WALL
+hsg_out_dia  = BORE_DIA + 2 * (BOSS_WALL + WALL)
+hsg_seat     = SEAT_DIA
+hsg_exh_z    = LAP_GAP                 /* exhaust seat axial position   */
+hsg_chamber  = CHAMBER_HT
+hsg_top_r    = MECH_DIA / 2            /* matches dome neck inner       */
+hsg_port     = PORT_DIA
+hsg_flange_w = FLANGE_W
+hsg_flange_t = FLANGE_T
+
+/* ---- RELAY PISTON ---- */
+pst_dia      = PISTON_DIA
+pst_stroke   = PISTON_STROKE
+pst_groove_w = SEAL_CLR + 1.5         /* seal groove width             */
+pst_ht       = pst_groove_w + 2 * 4   /* groove + lands                */
+
+/* ---- INLET POPPET ---- */
+pop_seat     = SEAT_DIA
+pop_stem     = STEM_DIA
+pop_lift     = VALVE_LIFT
+pop_head_dia = SEAT_DIA + 5           /* head overlaps the seat        */
+pop_spring_seat = SPR_COIL_D + 2      /* spring locates on poppet      */
+
+/* ---- RETURN SPRING ---- */
+spr_wire     = SPR_WIRE_D
+spr_coil     = SPR_COIL_D
+spr_n        = SPR_COILS
+spr_free     = SPR_FREE_L
+spr_pitch    = SPR_FREE_L / SPR_COILS
+
+/* ---- TOP DOME COVER ---- (see dome_relations.txt for full set) ---- */
+dome_mech    = MECH_DIA
+dome_stack   = STACK_HT
+dome_wall    = WALL
+dome_neck_h  = 0.5 * CHAMBER_HT
+dome_crown_k = CROWN_K
+
+
+/* ================ 5. ASSEMBLY INTERFACE CONSTRAINTS ================= */
+/* (place at assembly level; verify each evaluates TRUE)                */
+/* piston fits bore        */   /*  pst_dia + 2*SEAL_CLR == BORE_DIA   */
+/* spring fits in bore     */   /*  SPR_COIL_D < BORE_DIA - 2*RAD_CLR  */
+/* poppet seats in housing */   /*  pop_seat == hsg_seat               */
+/* poppet travel < stroke  */   /*  VALVE_LIFT < PISTON_STROKE         */
+/* dome mates housing top  */   /*  dome_mech == 2*hsg_top_r           */
+/* shared bolt pattern     */   /*  dome BOLT_N/BOLT_DIA == housing    */
